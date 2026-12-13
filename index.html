@@ -3,13 +3,16 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Flesh Anzan Pro</title>
+  <title>Flesh Anzan Lux</title>
   <style>
     :root {
-      --bg: #0f172a;
-      --card: #1e293b;
+      --bg1: #070b14;
+      --bg2: #10192d;
+      --card: rgba(18, 28, 49, 0.86);
+      --border: rgba(148, 163, 184, 0.2);
+      --gold: #fbbf24;
       --accent: #38bdf8;
-      --accent-hover: #0284c7;
+      --accent2: #a855f7;
       --text: #f8fafc;
       --muted: #94a3b8;
       --success: #22c55e;
@@ -24,7 +27,10 @@
     }
 
     body {
-      background: radial-gradient(circle at top, #1e293b, #0f172a);
+      background:
+        radial-gradient(circle at 12% 15%, rgba(251, 191, 36, 0.12), transparent 38%),
+        radial-gradient(circle at 88% 82%, rgba(56, 189, 248, 0.16), transparent 42%),
+        linear-gradient(155deg, var(--bg1), var(--bg2));
       color: var(--text);
       min-height: 100vh;
       display: flex;
@@ -34,35 +40,63 @@
     }
 
     .container {
+      position: relative;
       background: var(--card);
+      backdrop-filter: blur(18px);
       width: 100%;
-      max-width: 520px;
-      border-radius: 24px;
+      max-width: 560px;
+      border-radius: 28px;
       padding: 32px;
-      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
-      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow:
+        0 30px 70px rgba(0, 0, 0, 0.65),
+        inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      border: 1px solid var(--border);
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 11px;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      color: var(--gold);
+      background: rgba(251, 191, 36, 0.12);
+      border: 1px solid rgba(251, 191, 36, 0.35);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+      font-weight: 700;
+    }
+
+    .header-box {
+      text-align: center;
+      margin-bottom: 22px;
     }
 
     h1 {
-      text-align: center;
-      font-size: 28px;
-      margin-bottom: 24px;
-      background: linear-gradient(90deg, #38bdf8, #818cf8);
+      font-size: 32px;
+      font-weight: 900;
+      background: linear-gradient(90deg, #fbbf24, #38bdf8, #c084fc);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
+    }
+
+    .subtitle {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 4px;
     }
 
     .settings-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 16px;
-      margin-bottom: 24px;
+      gap: 15px;
+      margin-bottom: 20px;
     }
 
     .input-group {
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 7px;
     }
 
     .input-group.full {
@@ -71,16 +105,16 @@
 
     label {
       font-size: 13px;
-      color: var(--muted);
-      font-weight: 500;
+      color: #cbd5e1;
+      font-weight: 600;
     }
 
     input, select {
-      background: #0f172a;
+      background: rgba(7, 11, 20, 0.82);
       border: 1px solid #334155;
       color: var(--text);
       padding: 12px 14px;
-      border-radius: 12px;
+      border-radius: 14px;
       font-size: 16px;
       outline: none;
       transition: 0.2s;
@@ -88,7 +122,7 @@
 
     input:focus, select:focus {
       border-color: var(--accent);
-      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.2);
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.22);
     }
 
     .speed-row {
@@ -100,40 +134,43 @@
     .speed-row input[type="range"] {
       flex: 1;
       padding: 0;
-      accent-color: var(--accent);
+      accent-color: var(--gold);
       cursor: pointer;
     }
 
     .speed-row input[type="number"] {
-      width: 90px;
+      width: 98px;
       text-align: center;
-      font-weight: bold;
+      font-weight: 800;
+      color: var(--gold);
     }
 
     .btn {
       width: 100%;
       padding: 15px;
       border: none;
-      border-radius: 14px;
+      border-radius: 15px;
       font-size: 17px;
-      font-weight: 600;
+      font-weight: 800;
       cursor: pointer;
       transition: 0.2s;
-      background: linear-gradient(135deg, #38bdf8, #3b82f6);
-      color: #fff;
-      box-shadow: 0 10px 20px -5px rgba(56, 189, 248, 0.4);
+      background: linear-gradient(135deg, #fbbf24, #f59e0b 45%, #38bdf8);
+      color: #090d16;
+      box-shadow: 0 14px 28px -8px rgba(251, 191, 36, 0.42);
     }
 
     .btn:hover {
       transform: translateY(-2px);
-      filter: brightness(1.1);
+      filter: brightness(1.06);
     }
 
-    .btn:active {
-      transform: translateY(0);
+    .btn-secondary {
+      background: rgba(51, 65, 85, 0.78);
+      color: var(--text);
+      box-shadow: none;
+      margin-top: 10px;
     }
 
-    /* O'yin ekrani */
     .screen {
       display: none;
       text-align: center;
@@ -143,68 +180,147 @@
       display: block;
     }
 
+    .progress-bar {
+      font-size: 14px;
+      color: var(--muted);
+      margin-bottom: 10px;
+      font-weight: 700;
+    }
+
     .number-display {
       height: 220px;
       display: flex;
       justify-content: center;
       align-items: center;
       font-size: 92px;
-      font-weight: 800;
-      letter-spacing: 2px;
-      background: #0f172a;
-      border-radius: 20px;
-      margin-bottom: 20px;
+      font-weight: 900;
+      background: rgba(7, 11, 20, 0.88);
+      border-radius: 22px;
+      margin-bottom: 16px;
       border: 1px solid #334155;
       user-select: none;
+      box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.5);
+    }
+
+    .pop-anim {
+      animation: popIn 0.18s ease-out;
+    }
+
+    @keyframes popIn {
+      0% { transform: scale(0.75); opacity: 0.35; }
+      100% { transform: scale(1); opacity: 1; }
     }
 
     .answer-box {
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 12px;
     }
 
     .answer-box input {
       font-size: 28px;
       text-align: center;
-      font-weight: bold;
-      padding: 16px;
+      font-weight: 800;
+      padding: 15px;
     }
 
-    .result-msg {
+    /* Natija kartasi + Hayvon/Panda sahnasi */
+    .reaction-stage {
       margin-top: 16px;
-      padding: 16px;
-      border-radius: 14px;
-      font-size: 16px;
-      line-height: 1.5;
+      padding: 20px;
+      border-radius: 20px;
+      border: 2px solid transparent;
+      transition: 0.25s ease;
+      animation: popIn 0.25s ease-out;
     }
 
-    .result-msg.win {
-      background: rgba(34, 197, 94, 0.15);
-      border: 1px solid var(--success);
-      color: #86efac;
+    .reaction-stage.win {
+      background:
+        radial-gradient(circle at center, rgba(34, 197, 94, 0.45), rgba(21, 128, 61, 0.12) 70%);
+      border-color: rgba(74, 222, 128, 0.8);
+      box-shadow: 0 0 35px rgba(34, 197, 94, 0.35);
+      color: #dcfce7;
     }
 
-    .result-msg.lose {
-      background: rgba(239, 68, 68, 0.15);
-      border: 1px solid var(--danger);
-      color: #fca5a5;
+    .reaction-stage.lose {
+      background:
+        radial-gradient(circle at center, rgba(239, 68, 68, 0.45), rgba(153, 27, 27, 0.14) 70%);
+      border-color: rgba(248, 113, 113, 0.8);
+      box-shadow: 0 0 35px rgba(239, 68, 68, 0.35);
+      color: #fee2e2;
+    }
+
+    .hero-svg {
+      width: 124px;
+      height: 124px;
+      margin: 0 auto 10px;
+      display: block;
+      animation: floatBounce 1.8s ease-in-out infinite;
+    }
+
+    @keyframes floatBounce {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
     }
 
     .history {
       margin-top: 10px;
-      font-size: 14px;
-      color: var(--muted);
+      font-size: 13px;
+      color: #e2e8f0;
+      opacity: 0.88;
       word-break: break-word;
+    }
+
+    /* Pastki doimiy hayvoncha personajlar qatori */
+    .mascots-strip {
+      margin-top: 22px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(148, 163, 184, 0.14);
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .mascot-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .mascot-mini {
+      width: 48px;
+      height: 48px;
+      animation: sadSway 2.6s ease-in-out infinite;
+    }
+
+    .mascot-item:nth-child(2) .mascot-mini {
+      animation-delay: 0.4s;
+    }
+
+    .mascot-item:nth-child(3) .mascot-mini {
+      animation-delay: 0.8s;
+    }
+
+    @keyframes sadSway {
+      0%, 100% { transform: rotate(-3deg) translateY(0); }
+      50% { transform: rotate(3deg) translateY(2px); }
     }
   </style>
 </head>
 <body>
 
 <div class="container">
-  <h1>⚡ Flesh Anzan</h1>
+  <div class="header-box">
+    <div class="badge">LUX MENTAL ARIFMETIKA</div>
+    <h1>⚡ Flesh Anzan</h1>
+    <p class="subtitle">0.1s – 2.0s+ tezlik • Ovozli talaffuz • Jonli personajlar</p>
+  </div>
 
-  <!-- 1. SOZLAMALAR EKRANI -->
+  <!-- 1. SOZLAMALAR -->
   <div id="setupScreen" class="screen active">
     <div class="settings-grid">
       <div class="input-group">
@@ -219,7 +335,7 @@
 
       <div class="input-group">
         <label>Nechta son chiqsin?</label>
-        <input type="number" id="count" value="5" min="2" max="100" placeholder="Masalan: 10">
+        <input type="number" id="count" value="5" min="2" max="100">
       </div>
 
       <div class="input-group">
@@ -231,18 +347,19 @@
       </div>
 
       <div class="input-group">
-        <label>Ovozli signal</label>
-        <select id="sound">
-          <option value="on">Yoqilgan 🔊</option>
-          <option value="off">O'chirilgan 🔇</option>
+        <label>Ovoz rejimi</label>
+        <select id="voiceMode">
+          <option value="speak">Sonni ovozda aytish 🗣️</option>
+          <option value="beep">Faqat qisqa signal 🔊</option>
+          <option value="off">Ovoz o'chiq 🔇</option>
         </select>
       </div>
 
       <div class="input-group full">
-        <label>Tezlik (sekund: 0.1 dan 2.0 gacha yoki istalgan son yozing)</label>
+        <label>Tezlik (sekund: 0.1 dan 2.0 gacha suring yoki yozib kiriting)</label>
         <div class="speed-row">
-          <input type="range" id="speedRange" min="0.1" max="2.0" step="0.1" value="0.8">
-          <input type="number" id="speedInput" min="0.05" max="10" step="0.05" value="0.8">
+          <input type="range" id="speedRange" min="0.1" max="2.0" step="0.1" value="0.9">
+          <input type="number" id="speedInput" min="0.05" max="10" step="0.05" value="0.9">
         </div>
       </div>
     </div>
@@ -252,8 +369,9 @@
 
   <!-- 2. O'YIN EKRANI -->
   <div id="gameScreen" class="screen">
-    <div class="number-display" id="display">Tayyorlaning...</div>
-    <button class="btn" style="background:#334155; box-shadow:none;" onclick="stopGame()">To'xtatish ⏹</button>
+    <div class="progress-bar" id="progress">Tayyorlaning</div>
+    <div class="number-display" id="display">3</div>
+    <button class="btn btn-secondary" onclick="stopGame()">To'xtatish ⏹</button>
   </div>
 
   <!-- 3. JAVOB EKRANI -->
@@ -262,14 +380,56 @@
       <label style="font-size:16px;">Natijani kiriting:</label>
       <input type="number" id="userAnswer" placeholder="?" onkeydown="if(event.key==='Enter') checkAnswer()">
       <button class="btn" onclick="checkAnswer()">Tekshirish ✓</button>
-      <button class="btn" style="background:#334155; box-shadow:none;" onclick="resetToSetup()">Sozlamalarga qaytish ⚙️</button>
+      <button class="btn btn-secondary" onclick="resetToSetup()">Sozlamalarga qaytish ⚙️</button>
     </div>
     <div id="resultBox"></div>
+  </div>
+
+  <!-- DOIMIY KUZATUVCHI / HAFA BO'LIB TURGAN HAYVONCHA PERSONAJLAR -->
+  <div class="mascots-strip" id="mascotsStrip">
+    <div class="mascot-item">
+      <svg class="mascot-mini" viewBox="0 0 80 80">
+        <circle cx="20" cy="22" r="11" fill="#1e293b"/>
+        <circle cx="60" cy="22" r="11" fill="#1e293b"/>
+        <circle cx="40" cy="44" r="25" fill="#f8fafc" stroke="#1e293b" stroke-width="3"/>
+        <ellipse cx="30" cy="42" rx="6" ry="8" fill="#1e293b" transform="rotate(-12 30 42)"/>
+        <ellipse cx="50" cy="42" rx="6" ry="8" fill="#1e293b" transform="rotate(12 50 42)"/>
+        <circle cx="31" cy="41" r="2" fill="#fff"/>
+        <circle cx="49" cy="41" r="2" fill="#fff"/>
+        <path d="M32 56 Q40 50 48 56" stroke="#1e293b" stroke-width="3" fill="none" stroke-linecap="round"/>
+      </svg>
+      <span>Panda (xafa)</span>
+    </div>
+
+    <div class="mascot-item">
+      <svg class="mascot-mini" viewBox="0 0 80 80">
+        <polygon points="18,32 24,10 36,26" fill="#fb923c"/>
+        <polygon points="62,32 56,10 44,26" fill="#fb923c"/>
+        <circle cx="40" cy="45" r="24" fill="#fb923c"/>
+        <path d="M20 52 Q40 66 60 52 Q54 68 40 68 Q26 68 20 52 Z" fill="#fff7ed"/>
+        <circle cx="31" cy="42" r="3.5" fill="#1e293b"/>
+        <circle cx="49" cy="42" r="3.5" fill="#1e293b"/>
+        <path d="M33 55 Q40 50 47 55" stroke="#1e293b" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+      </svg>
+      <span>Tulki (xafa)</span>
+    </div>
+
+    <div class="mascot-item">
+      <svg class="mascot-mini" viewBox="0 0 80 80">
+        <circle cx="20" cy="24" r="9" fill="#d97706"/>
+        <circle cx="60" cy="24" r="9" fill="#d97706"/>
+        <circle cx="40" cy="45" r="24" fill="#f59e0b"/>
+        <ellipse cx="40" cy="52" rx="11" ry="8" fill="#fef3c7"/>
+        <circle cx="31" cy="41" r="3.5" fill="#1e293b"/>
+        <circle cx="49" cy="41" r="3.5" fill="#1e293b"/>
+        <path d="M33 55 Q40 51 47 55" stroke="#1e293b" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+      </svg>
+      <span>Ayiqcha (xafa)</span>
+    </div>
   </div>
 </div>
 
 <script>
-  // Tezlik slayderi va yoziladigan katakni bir-biriga bog'lash
   const speedRange = document.getElementById('speedRange');
   const speedInput = document.getElementById('speedInput');
 
@@ -284,9 +444,57 @@
   let correctSum = 0;
   let timer = null;
 
-  // Ovoz chiqarish funksiyasi (tashqi faylsiz ishlaydi)
-  function playBeep(freq = 600) {
-    if (document.getElementById('sound').value === 'off') return;
+  function getHappyPandaSvg() {
+    return `
+      <svg class="hero-svg" viewBox="0 0 120 120">
+        <circle cx="60" cy="60" r="54" fill="rgba(34, 197, 94, 0.25)" stroke="#4ade80" stroke-width="3"/>
+        <!-- Quloqlar -->
+        <circle cx="30" cy="32" r="16" fill="#0f172a"/>
+        <circle cx="90" cy="32" r="16" fill="#0f172a"/>
+        <!-- Bosh -->
+        <circle cx="60" cy="64" r="36" fill="#ffffff" stroke="#0f172a" stroke-width="4"/>
+        <!-- Ko'z atrofida qora dog'lar -->
+        <ellipse cx="45" cy="59" rx="9" ry="12" fill="#0f172a" transform="rotate(-15 45 59)"/>
+        <ellipse cx="75" cy="59" rx="9" ry="12" fill="#0f172a" transform="rotate(15 75 59)"/>
+        <!-- Quvnoq yumuq ko'zlar -->
+        <path d="M40 59 Q45 53 50 59" stroke="#ffffff" stroke-width="2.8" fill="none" stroke-linecap="round"/>
+        <path d="M70 59 Q75 53 80 59" stroke="#ffffff" stroke-width="2.8" fill="none" stroke-linecap="round"/>
+        <!-- Burun va keng tabassum -->
+        <ellipse cx="60" cy="70" rx="5" ry="3.5" fill="#0f172a"/>
+        <path d="M46 77 Q60 91 74 77" stroke="#0f172a" stroke-width="3.5" fill="#fb7185" stroke-linecap="round"/>
+        <!-- Yanoqlar -->
+        <circle cx="36" cy="73" r="6" fill="#4ade80" opacity="0.55"/>
+        <circle cx="84" cy="73" r="6" fill="#4ade80" opacity="0.55"/>
+      </svg>
+    `;
+  }
+
+  function getSadHeroSvg() {
+    return `
+      <svg class="hero-svg" viewBox="0 0 120 120">
+        <circle cx="60" cy="60" r="54" fill="rgba(239, 68, 68, 0.25)" stroke="#f87171" stroke-width="3"/>
+        <circle cx="30" cy="34" r="16" fill="#0f172a"/>
+        <circle cx="90" cy="34" r="16" fill="#0f172a"/>
+        <circle cx="60" cy="66" r="36" fill="#f8fafc" stroke="#0f172a" stroke-width="4"/>
+        <ellipse cx="45" cy="61" rx="9" ry="11" fill="#0f172a" transform="rotate(10 45 61)"/>
+        <ellipse cx="75" cy="61" rx="9" ry="11" fill="#0f172a" transform="rotate(-10 75 61)"/>
+        <circle cx="46" cy="60" r="2.5" fill="#fff"/>
+        <circle cx="74" cy="60" r="2.5" fill="#fff"/>
+        <!-- Xafa qoshlar -->
+        <line x1="37" y1="47" x2="51" y2="51" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
+        <line x1="83" y1="47" x2="69" y2="51" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
+        <!-- Xafa og'iz -->
+        <ellipse cx="60" cy="71" rx="4.5" ry="3" fill="#0f172a"/>
+        <path d="M47 84 Q60 74 73 84" stroke="#0f172a" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+        <!-- Ko'z yoshi -->
+        <path d="M82 68 Q85 75 82 78 Q79 75 82 68 Z" fill="#60a5fa"/>
+      </svg>
+    `;
+  }
+
+  function playBeep(freq = 620) {
+    const mode = document.getElementById('voiceMode').value;
+    if (mode === 'off') return;
     const ctx = new (window.AudioContext || window.webkitAudioContext)();
     const osc = ctx.createOscillator();
     const gain = ctx.createGain();
@@ -298,9 +506,37 @@
     osc.stop(ctx.currentTime + 0.08);
   }
 
+  function speakNumber(num, showSign) {
+    const mode = document.getElementById('voiceMode').value;
+    if (mode === 'off') return;
+    if (mode === 'beep' || !('speechSynthesis' in window)) {
+      playBeep(num < 0 ? 480 : 660);
+      return;
+    }
+
+    window.speechSynthesis.cancel();
+    let text = num < 0 ? `minus ${Math.abs(num)}` : showSign ? `plyus ${num}` : `${num}`;
+    const utter = new SpeechSynthesisUtterance(text);
+    const voices = window.speechSynthesis.getVoices();
+    const uzVoice = voices.find(v => v.lang && v.lang.toLowerCase().startsWith('uz'));
+    const ruVoice = voices.find(v => v.lang && v.lang.toLowerCase().startsWith('ru'));
+    if (uzVoice) utter.voice = uzVoice;
+    else if (ruVoice) utter.voice = ruVoice;
+    utter.rate = 1.25;
+    window.speechSynthesis.speak(utter);
+  }
+
   function showScreen(id) {
     document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
     document.getElementById(id).classList.add('active');
+  }
+
+  function animateNumber(el, text, color) {
+    el.textContent = text;
+    el.style.color = color;
+    el.classList.remove('pop-anim');
+    void el.offsetWidth;
+    el.classList.add('pop-anim');
   }
 
   function generateNumbers(digits, count, mode) {
@@ -311,7 +547,6 @@
 
     for (let i = 0; i < count; i++) {
       let num = Math.floor(Math.random() * (max - min + 1)) + min;
-      // Agar ayirish rejimi bo'lsa va yig'indi manfiyga tushib ketmasa ayiramiz
       if (mode === 'mix' && i > 0 && Math.random() < 0.4 && (sum - num) >= 0) {
         num = -num;
       }
@@ -325,7 +560,7 @@
     const digits = parseInt(document.getElementById('digits').value);
     const count = parseInt(document.getElementById('count').value) || 5;
     const mode = document.getElementById('mode').value;
-    const speedSec = parseFloat(speedInput.value) || 0.8;
+    const speedSec = parseFloat(speedInput.value) || 0.9;
 
     const data = generateNumbers(digits, count, mode);
     numbers = data.list;
@@ -333,20 +568,32 @@
 
     showScreen('gameScreen');
     const display = document.getElementById('display');
-    display.textContent = '3...';
+    const progress = document.getElementById('progress');
+
+    progress.textContent = 'Tayyorlaning...';
+    animateNumber(display, '3', '#94a3b8');
     playBeep(440);
 
-    setTimeout(() => { display.textContent = '2...'; playBeep(440); }, 600);
-    setTimeout(() => { display.textContent = '1...'; playBeep(440); }, 1200);
-    setTimeout(() => runFlash(speedSec * 1000), 1800);
+    timer = setTimeout(() => {
+      animateNumber(display, '2', '#94a3b8');
+      playBeep(440);
+      timer = setTimeout(() => {
+        animateNumber(display, '1', '#94a3b8');
+        playBeep(440);
+        timer = setTimeout(() => runFlash(speedSec * 1000), 600);
+      }, 600);
+    }, 600);
   }
 
   function runFlash(intervalMs) {
     const display = document.getElementById('display');
+    const progress = document.getElementById('progress');
+    const isMix = document.getElementById('mode').value === 'mix';
     let index = 0;
 
     function nextStep() {
       if (index >= numbers.length) {
+        if ('speechSynthesis' in window) window.speechSynthesis.cancel();
         display.textContent = '';
         showScreen('answerScreen');
         document.getElementById('resultBox').innerHTML = '';
@@ -356,16 +603,17 @@
         return;
       }
 
-      // Bir xil sonlar ketma-ket kelsa bilinishi uchun 20% vaqt ekran bo'sh turadi
+      progress.textContent = `Son ${index + 1} / ${numbers.length}`;
       const showTime = intervalMs * 0.8;
       const gapTime = intervalMs * 0.2;
 
       const current = numbers[index];
-      display.textContent = current > 0 && index > 0 && document.getElementById('mode').value === 'mix'
-        ? `+${current}`
-        : current;
-      display.style.color = current < 0 ? '#f87171' : '#38bdf8';
-      playBeep(650);
+      const showSign = current > 0 && index > 0 && isMix;
+      const text = showSign ? `+${current}` : `${current}`;
+      const color = current < 0 ? '#f87171' : '#38bdf8';
+
+      animateNumber(display, text, color);
+      speakNumber(current, showSign);
 
       timer = setTimeout(() => {
         display.textContent = '';
@@ -385,16 +633,18 @@
     if (userVal === correctSum) {
       playBeep(880);
       resultBox.innerHTML = `
-        <div class="result-msg win">
-          <strong>Barakalla! To'g'ri javob: ${correctSum}</strong>
+        <div class="reaction-stage win">
+          ${getHappyPandaSvg()}
+          <div style="font-size:20px; font-weight:900;">Zo‘r! To‘g‘ri javob: ${correctSum}</div>
           <div class="history">Misol: ${sequence}</div>
         </div>`;
     } else {
       playBeep(250);
       resultBox.innerHTML = `
-        <div class="result-msg lose">
-          <strong>Xato!</strong> Sizning javobingiz: ${isNaN(userVal) ? '—' : userVal}<br>
-          To'g'ri javob: <strong>${correctSum}</strong>
+        <div class="reaction-stage lose">
+          ${getSadHeroSvg()}
+          <div style="font-size:20px; font-weight:900;">Xafa bo‘ldik, xato!</div>
+          <div style="margin-top:4px;">Sizning javob: <b>${isNaN(userVal) ? '—' : userVal}</b> • To‘g‘ri javob: <b>${correctSum}</b></div>
           <div class="history">Misol: ${sequence}</div>
         </div>`;
     }
@@ -402,11 +652,13 @@
 
   function stopGame() {
     clearTimeout(timer);
+    if ('speechSynthesis' in window) window.speechSynthesis.cancel();
     resetToSetup();
   }
 
   function resetToSetup() {
     clearTimeout(timer);
+    if ('speechSynthesis' in window) window.speechSynthesis.cancel();
     showScreen('setupScreen');
   }
 </script>
